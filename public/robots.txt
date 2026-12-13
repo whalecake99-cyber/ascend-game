@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Staging: sitemap URL is added after the final custom domain is configured.
