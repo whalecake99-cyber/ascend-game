@@ -769,6 +769,7 @@ function nextQ(){S.q=genUnique(S.mode,S.n,S.seen);S.lc=null;S.limit=limitOf(S.mo
   :S.n>=60&&S.n<70?' · ☁️ 구름 계단'
   :S.n>=70?' · 🚀 우주 탐험':'';
  $('#tnote').textContent=(S.mode===3?'분수는 소수로 입력하고 ↵로 제출해요':S.n<100?`100단계까지 문제당 ${S.limit}초예요 (${S.n+1}/100)`:`100단계 이후 문제당 ${S.limit}초예요 (${S.n+1}번째)`)+stageHint;showInp()}
+function showInp(){$('#aa').textContent=S.inp||'_'}
 function triggerCutscene(kind,dur){
  S.cutscene=kind;
  S.cutsceneStart=performance.now();
