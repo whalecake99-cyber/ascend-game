@@ -111,6 +111,7 @@ dialog.site-dialog::backdrop{background:rgba(0,0,0,.78)}
 .site-dialog p,.site-dialog li{font-size:13px;line-height:1.8;color:var(--fg)}
 .dialog-close{display:block;margin:16px 0 0 auto;background:var(--st2);color:var(--fg);border:2px solid var(--ln);padding:9px 16px;cursor:pointer}
 .disclaimer{border-left:3px solid var(--gold);padding:8px 12px;color:var(--mut);font-size:12px;line-height:1.7;margin:12px 0}
+@media(max-width:679px){.wrap{padding:10px}.top{margin-bottom:6px;gap:6px;font-size:9px}.mini{padding:6px 8px;font-size:9px}.play{gap:8px}#cv{max-height:150px;width:auto;margin:0 auto}.scene{display:flex;justify-content:center;background:#09070e}#tn{font-size:28px;min-width:44px}.tm i{height:11px}.note{font-size:11px;margin:2px 0}.q{font-size:18px;padding:12px 6px;margin:4px 0}.ans{font-size:18px;padding:8px;min-height:42px}.kp{gap:6px;margin-top:6px}.k{font-size:18px;padding:10px 0}}
 @media(max-width:520px){.content-grid{grid-template-columns:1fr}.ad-slot{min-height:72px;margin:14px auto}.site-intro{margin-top:18px}.content-title{font-size:16px}}
 </style>
 </head>
@@ -250,7 +251,7 @@ function gen(m,n){
   const mr=mulR(n);if(r<(n<20?.5:.6)){const a=rnd(...mr[0]),b=rnd(...mr[1]);return{t:a+' × '+b,a:a*b}}
   return addsub(n,r<.8)}
  return genG(n)}
-function limitOf(m,n){return m===3?30:n<20?5:n<40?4:n<100?3.5:4}
+function limitOf(m,n){return m===3?30:n<100?5:4}
 function genUnique(m,n,seen){let q;for(let i=0;i<40;i++){q=gen(m,n);if(!seen.has(q.t))break}seen.add(q.t);return q}
 //GEN-END
 const $=s=>document.querySelector(s);
@@ -388,7 +389,7 @@ function startGame(){
  Object.assign(S,{n:0,seen:new Set(),cp:0,cam:0,tgt:0,playing:true,ko:false,cheer:0,inp:''});
  audio();$('#ov').hidden=true;show('game');keyset();banner(ZB[0]);$('#gm').textContent=MODES[S.mode][0];$('#gs').textContent='STEP 0';nextQ();showInp();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame)}
 function nextQ(){S.q=genUnique(S.mode,S.n,S.seen);S.lc=null;S.limit=limitOf(S.mode,S.n);S.t0=performance.now();S.inp='';$('#qq').textContent=S.q.t+' = ?';
- $('#tnote').textContent=S.mode===3?'분수는 소수로 입력하고 ↵로 제출해요':S.n<20?`처음 20문제는 ${S.limit}초예요 (${S.n+1}/20)`:`${S.limit}초 안에 풀어요 (${S.n+1}번째)`;showInp()}
+ $('#tnote').textContent=S.mode===3?'분수는 소수로 입력하고 ↵로 제출해요':S.n<100?`100단계까지 문제당 ${S.limit}초예요 (${S.n+1}/100)`:`100단계 이후 문제당 ${S.limit}초예요 (${S.n+1}번째)`;showInp()}
 function showInp(){$('#aa').textContent=S.inp||'_'}
 function ok(){S.n++;S.tgt=S.n;S.cheer=.4;$('#gs').textContent='STEP '+S.n;sfx.ok(S.n);setTimeout(()=>sfx.step(),60);if(zone(S.n)!==zone(S.n-1)){setTimeout(()=>sfx.zone(),350);banner(ZB[zone(S.n)])}nextQ()}
 function submit(){if(!S.playing)return;const v=parseFloat(S.inp.replace(',','.'));if(isNaN(v))return;if(Math.abs(v-S.q.a)<.006)ok();else end('wrong')}
