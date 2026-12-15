@@ -113,9 +113,35 @@ dialog.site-dialog::backdrop{background:rgba(0,0,0,.78)}
 .disclaimer{border-left:3px solid var(--gold);padding:8px 12px;color:var(--mut);font-size:12px;line-height:1.7;margin:12px 0}
 @media(max-width:679px){.wrap{padding:10px}.top{margin-bottom:6px;gap:6px;font-size:9px}.mini{padding:6px 8px;font-size:9px}.play{gap:8px}#cv{max-height:150px;width:auto;margin:0 auto}.scene{display:flex;justify-content:center;background:#09070e}#tn{font-size:28px;min-width:44px}.tm i{height:11px}.note{font-size:11px;margin:2px 0}.q{font-size:18px;padding:12px 6px;margin:4px 0}.ans{font-size:18px;padding:8px;min-height:42px}.kp{gap:6px;margin-top:6px}.k{font-size:18px;padding:10px 0}}
 @media(max-width:520px){.content-grid{grid-template-columns:1fr}.ad-slot{min-height:72px;margin:14px auto}.site-intro{margin-top:18px}.content-title{font-size:16px}}
+
+.top-nav{background:#15111d;border-bottom:3px solid var(--ln);padding:9px 12px;margin-bottom:10px}
+.top-nav-inner{max-width:740px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.top-nav-brand{font-family:var(--px);font-size:12px;color:var(--gold);text-decoration:none}
+.top-nav-links{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px}
+.top-nav-links a{color:var(--fg);text-decoration:none;padding:3px 6px;border:1px solid transparent}
+.top-nav-links a:hover{border-color:var(--gold);color:var(--gold);background:#2d2512}
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.hub-card{display:block;background:var(--st);border:2px solid var(--ln);padding:13px;text-decoration:none;color:var(--fg)}
+.hub-card:hover{border-color:var(--gold);background:#231d2c}
+.hub-card h3{font-size:14px;color:var(--gold);margin:0 0 5px}
+.hub-card p{font-size:12px;color:var(--mut);margin:0;line-height:1.6}
+.hub-tag{display:inline-block;font-family:var(--px);font-size:8px;color:var(--gold);border:1px solid var(--gold);padding:2px 5px;margin-bottom:6px}
+@media(max-width:600px){.hub-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<nav class="top-nav" aria-label="사이트 주요 메뉴">
+ <div class="top-nav-inner">
+  <a class="top-nav-brand" href="/">ASCEND</a>
+  <div class="top-nav-links">
+   <a href="/learn/">암산 학습실</a>
+   <a href="/training/">단계별 훈련</a>
+   <a href="/articles/">암산 칼럼</a>
+   <a href="/guide/">게임 안내</a>
+   <a href="/faq/">FAQ</a>
+  </div>
+ </div>
+</nav>
 <div class="wrap">
 <section id="s-start" class="scr">
  <div style="text-align:right"><button class="mini mute" aria-label="소리 켜기 끄기">🔊</button></div><h1>ASCEND</h1><p class="slg">CLIMB FOR YOUR COUNTRY</p>
@@ -162,58 +188,90 @@ dialog.site-dialog::backdrop{background:rgba(0,0,0,.78)}
 
 <header class="site-intro">
  <h2 class="content-title" style="font-family:var(--px);font-size:15px;letter-spacing:1px">CLIMB WITH YOUR MIND</h2>
- <p>ASCEND는 제한 시간 안에 암산 문제를 풀고, 정답을 맞힐 때마다 픽셀 캐릭터가 계단을 오르는 무료 브라우저 게임입니다. 설치나 회원가입 없이 바로 도전할 수 있습니다.</p>
+ <p>ASCEND는 제한 시간 안에 암산 문제를 풀고, 정답을 맞힐 때마다 픽셀 캐릭터가 계단을 오르는 무료 웹 브라우저 암산 게임 및 학습 사이트입니다. 설치나 회원가입 없이 바로 플레이하고, 암산 학습실과 단계별 훈련으로 풀이 원리를 익힐 수 있습니다.</p>
 </header>
-<!-- AD_SLOT: 애드센스 승인 후 hidden 속성을 제거하고 실제 광고 코드를 삽입하세요. -->
-<div class="ad-slot" aria-label="광고 영역" hidden></div>
-<main class="site-content">
- <section aria-labelledby="how-title">
-  <h2 class="content-title" id="how-title">게임 방법</h2>
-  <div class="content-grid">
-   <article class="info-card"><h3>1. 플레이어 설정</h3><p>영문·숫자·밑줄로 3~12자의 플레이어 ID를 입력하고 국가와 게임 모드를 선택합니다. 현재 기록은 이 브라우저에 저장됩니다.</p></article>
-   <article class="info-card"><h3>2. 제한 시간 안에 풀기</h3><p>화면의 문제를 읽고 숫자 키패드 또는 PC 키보드로 답을 입력하세요. 고급 수학 모드는 소수 입력 후 Enter로 제출합니다.</p></article>
-   <article class="info-card"><h3>3. 정답으로 계단 오르기</h3><p>정답을 맞히면 한 단계 올라갑니다. 문제를 틀리거나 제한 시간이 끝나면 해당 도전이 종료됩니다.</p></article>
-   <article class="info-card"><h3>4. 기록 확인하기</h3><p>최고 기록은 게임 모드별로 이 기기의 브라우저 저장소에 보관됩니다. 브라우저 데이터 삭제 또는 다른 기기 사용 시 기록이 이어지지 않을 수 있습니다.</p></article>
+
+<main class="content-wrap">
+ <section class="content-section" aria-labelledby="hub-title">
+  <h2 class="content-title" id="hub-title">ASCEND 암산 학습 허브</h2>
+  <p class="content-text">게임으로 속도를 점검하기 전에, 연산별 핵심 원리와 단계별 연습 문제, 학습 칼럼을 먼저 살펴보세요.</p>
+  <div class="hub-grid">
+   <a class="hub-card" href="/learn/">
+    <span class="hub-tag">8 LESSONS</span>
+    <h3>암산 학습실</h3>
+    <p>빠른 덧셈, 보수 뺄셈, 곱셈 분해, 분배법칙, 연산 순서, 분수·소수, 거듭제곱·제곱근, 혼합 연산 8개 핵심 강좌와 연습 문제.</p>
+   </a>
+   <a class="hub-card" href="/training/">
+    <span class="hub-tag">STEP TRAINING</span>
+    <h3>단계별 암산 훈련 &amp; 실전 문제</h3>
+    <p>초급·중급·고급 학습 경로와 실제 ASCEND 4개 모드 연계 기준, 검산 완료된 실전 연습 문제와 해설.</p>
+   </a>
+   <a class="hub-card" href="/articles/">
+    <span class="hub-tag">6 ARTICLES</span>
+    <h3>암산 훈련 칼럼</h3>
+    <p>정확도와 속도 균형, 실수 줄이는 습관, 숫자 분해 전략, 반복 학습 효과, 제한 시간 대응법.</p>
+   </a>
+   <a class="hub-card" href="/guide/">
+    <span class="hub-tag">GAME GUIDE</span>
+    <h3>게임 이용 방법 &amp; 모드 안내</h3>
+    <p>ADDITION, ADD &amp; SUB, MIXED, GENIUS 4가지 모드 규칙, 제한 시간(5초·4초·30초), 기록 저장 구조 안내.</p>
+   </a>
   </div>
  </section>
- <section aria-labelledby="controls-title">
-  <h2 class="content-title" id="controls-title">조작법</h2>
-  <div class="info-card"><ul><li><b>모바일:</b> 화면에 표시되는 숫자 키패드를 터치합니다.</li><li><b>PC:</b> 숫자 키, 소수점, 백스페이스, Enter 키를 사용할 수 있습니다.</li><li><b>소리:</b> 스피커 버튼으로 효과음을 켜거나 끌 수 있습니다.</li><li><b>나가기:</b> 게임 상단의 ← 버튼을 눌러 시작 화면으로 돌아갑니다.</li></ul></div>
- </section>
- <section aria-labelledby="tips-title">
-  <h2 class="content-title" id="tips-title">고득점 공략 팁</h2>
+
+ <section class="content-section" aria-labelledby="how-title">
+  <h2 class="content-title" id="how-title">게임 방법 요약</h2>
   <div class="content-grid">
-   <article class="info-card"><h3>정확도를 먼저</h3><p>무리하게 빠르게 입력하기보다 문제의 연산 순서를 확인하세요. 특히 곱셈과 괄호가 포함된 식은 먼저 계산 순서를 정리하세요.</p></article>
-   <article class="info-card"><h3>쉬운 모드부터 연습</h3><p>덧셈 모드로 속도와 정확도를 익힌 뒤 덧셈·뺄셈, 혼합, 고급 수학 순서로 도전해 보세요.</p></article>
+   <div class="content-card">
+    <h3>1. 플레이어 설정</h3>
+    <p>영문·숫자·밑줄로 3~12자의 플레이어 ID를 입력하고 국가와 게임 모드를 선택합니다. 기기 내 최고 기록과 최근 기록은 브라우저 LocalStorage에 저장됩니다.</p>
+   </div>
+   <div class="content-card">
+    <h3>2. 제한 시간 안에 풀기</h3>
+    <p>GENIUS 모드는 문제당 30초, 그 외 모드는 100단계까지 5초·100단계 이후 4초가 주어집니다. 화면 숫자 키패드 또는 PC 키보드로 답을 입력합니다.</p>
+   </div>
+   <div class="content-card">
+    <h3>3. 계단 오르기</h3>
+    <p>정답을 맞힐 때마다 캐릭터가 한 계단씩 올라가며 점수가 누적됩니다. 오답이나 시간 초과 시 라운드가 종료되고 최고 기록이 갱신됩니다.</p>
+   </div>
+   <div class="content-card">
+    <h3>4. 4가지 연산 모드</h3>
+    <p>ADDITION(덧셈), ADD &amp; SUB(덧셈·뺄셈), MIXED(덧셈·뺄셈·곱셈), GENIUS(괄호·거듭제곱·제곱근·분수·소수·나눗셈) 중 선택할 수 있습니다.</p>
+   </div>
   </div>
  </section>
- <section class="faq" aria-labelledby="faq-title">
-  <h2 class="content-title" id="faq-title">자주 묻는 질문</h2>
-  <details><summary>게임을 설치해야 하나요?</summary><p>아니요. 최신 웹 브라우저에서 사이트에 접속하면 바로 플레이할 수 있습니다.</p></details>
-  <details><summary>최고 기록은 어디에 저장되나요?</summary><p>현재 버전은 브라우저의 로컬 저장소(LocalStorage)에 저장합니다. 서버 계정에 저장되는 기록이 아니므로 다른 기기와 자동 동기화되지 않습니다.</p></details>
-  <details><summary>국가별 랭킹은 실제 전 세계 이용자 순위인가요?</summary><p>아닙니다. 현재 버전의 랭킹은 예시 데이터와 이 기기에 저장된 기록을 보여주는 미리보기입니다. 실제 글로벌 랭킹은 서버와 데이터베이스를 구축한 뒤 제공할 수 있습니다.</p></details>
-  <details><summary>광고가 표시되나요?</summary><p>현재 버전에는 광고가 표시되지 않습니다. 추후 광고 정책 검토 및 승인을 마친 뒤 적용될 예정입니다.</p></details>
-  <details><summary>모바일에서도 플레이할 수 있나요?</summary><p>네. 세로 화면을 우선 고려한 반응형 레이아웃과 터치 키패드를 제공합니다. 기기와 브라우저에 따라 화면 표시가 다를 수 있습니다.</p></details>
- </section>
- <section aria-labelledby="ranking-note-title">
-  <h2 class="content-title" id="ranking-note-title">랭킹과 기록 안내</h2>
-  <div class="info-card"><p>이 버전은 외부 API나 게임 서버를 사용하지 않는 프론트엔드 버전입니다. 개인 최고 기록은 사용자의 브라우저에 저장되며, 랭킹의 샘플 데이터는 실제 이용자 기록이 아닙니다.</p></div>
+
+ <section class="content-section" aria-labelledby="faq-quick-title">
+  <h2 class="content-title" id="faq-quick-title">자주 묻는 질문 요약</h2>
+  <div class="faq-item">
+   <h3>기록과 랭킹은 어떻게 동작하나요?</h3>
+   <p>플레이어 설정과 모드별 최고 기록은 브라우저 LocalStorage에 저장되며, 랭킹 화면은 기기 기록과 연동된 공용 순위 데이터를 함께 조회해 표시합니다. 자세한 구조는 <a href="/faq/">자주 묻는 질문 페이지</a>에서 확인할 수 있습니다.</p>
+  </div>
+  <div class="faq-item">
+   <h3>GENIUS 모드 소수 답안은 어떻게 제출하나요?</h3>
+   <p>정수 문제는 자릿수가 맞으면 자동 판정되지만, 소수 문제는 소수점 입력 후 키패드의 <code>↵</code> 버튼 또는 키보드 <code>Enter</code>를 눌러 제출합니다.</p>
+  </div>
  </section>
 </main>
+
+<!-- AD_SLOT: 애드센스 승인 후 hidden 속성을 제거하고 실제 광고 코드를 삽입하세요. 게임 조작부(keypad)와 충분히 분리된 위치입니다. -->
+<div class="ad-slot" aria-label="광고 영역" hidden></div>
+
 <footer class="site-footer">
- <nav class="footer-links" aria-label="운영 정보">
-  <button type="button" data-dialog="about-dialog">서비스 소개</button>
-  <button type="button" data-dialog="privacy-dialog">개인정보처리방침</button>
-  <button type="button" data-dialog="terms-dialog">이용약관</button>
-  <button type="button" data-dialog="contact-dialog">문의하기</button>
+ <nav class="footer-links" aria-label="사이트 정보 및 정책">
+  <a href="/">메인 게임</a>
+  <a href="/guide/">게임 이용 방법</a>
+  <a href="/learn/">암산 학습실</a>
+  <a href="/training/">단계별 암산 훈련</a>
+  <a href="/articles/">암산 학습 칼럼</a>
+  <a href="/faq/">자주 묻는 질문</a>
+  <a href="/about/">서비스 소개</a>
+  <a href="/privacy/">개인정보처리방침</a>
+  <a href="/terms/">이용약관</a>
+  <a href="/contact/">문의하기</a>
  </nav>
  <div>© <span id="copyright-year">2026</span> ASCEND · Operated by ADMINEBAE. All rights reserved.</div>
 </footer>
-
-<dialog class="site-dialog" id="about-dialog"><h2>서비스 소개</h2><p>ASCEND는 암산 실력과 집중력을 게임처럼 연습할 수 있도록 제작한 무료 브라우저 기반 숫자 게임입니다. 정답을 맞힐 때마다 픽셀 캐릭터가 계단을 오릅니다.</p><p><b>운영자:</b> ADMINEBAE</p><p><b>서비스 주소:</b> https://ascend-game.ww1785.workers.dev/</p><p><b>서비스 제공 형태:</b> HTML5 웹 게임</p><button class="dialog-close" type="button">닫기</button></dialog>
-<dialog class="site-dialog" id="privacy-dialog"><h2>개인정보처리방침</h2><p>시행일: 2026년 12월 13일</p><p>ASCEND 운영자(ADMINEBAE, 이하 “운영자”)는 이용자의 개인정보를 중요하게 생각하며 관련 법령을 준수하기 위해 다음과 같이 개인정보 처리 내용을 안내합니다.</p><h3>1. 현재 버전에서 처리하는 정보</h3><p>플레이어 ID, 선택한 국가, 음향 설정, 게임 모드별 최고 기록, 게임 기록(플레이어 ID·국가·모드·점수·기록 시각)은 현재 브라우저의 LocalStorage에 저장됩니다. 현재 버전에는 회원가입 기능이나 운영자 서버로 기록을 전송하는 기능이 없습니다. 플레이어 ID에는 실명, 전화번호, 이메일 등 개인정보를 입력하지 마세요.</p><h3>2. 처리 목적 및 보유 기간</h3><p>브라우저에 저장되는 정보는 게임 설정과 개인 기록을 유지하기 위한 것입니다. 이용자는 브라우저 설정에서 사이트 데이터를 삭제하여 로컬 저장 정보를 제거할 수 있습니다. 로컬 저장 정보는 이용자가 사이트 데이터를 삭제하거나 해당 브라우저의 저장 데이터가 초기화될 때까지 기기에 남을 수 있습니다.</p><h3>3. 호스팅 및 접속 로그</h3><p>본 웹사이트는 Cloudflare Workers 정적 호스팅을 통해 제공되며, 서비스 제공·보안·장애 대응 과정에서 호스팅 사업자가 IP 주소, 접속 시각, 요청 페이지, 브라우저 및 기기 정보 등의 접속 로그를 처리할 수 있습니다.</p><h3>4. 제3자 제공 및 처리 위탁</h3><p>현재 버전에는 별도의 광고·분석 SDK가 포함되어 있지 않습니다. 향후 Google AdSense 등 제3자 광고 또는 분석 서비스를 도입하는 경우, 실제 제공자·처리 항목·목적·보유 기간·국외 이전 및 이용자 선택 방법을 본 방침에 반영한 뒤 적용합니다.</p><h3>5. 쿠키 및 광고</h3><p>현재 버전은 자체 광고 쿠키를 설정하지 않습니다. 향후 광고를 도입하면 광고 사업자가 쿠키 또는 유사 기술을 사용할 수 있으므로 관련 정책과 동의 요건을 별도로 반영합니다.</p><h3>6. 이용자 권리 및 문의</h3><p>개인정보 관련 문의는 ww1785@naver.com으로 보내 주세요.</p><button class="dialog-close" type="button">닫기</button></dialog>
-<dialog class="site-dialog" id="terms-dialog"><h2>이용약관</h2><p>시행일: 2026년 12월 13일</p><h3>제1조 목적</h3><p>본 약관은 ADMINEBAE(이하 “운영자”)가 제공하는 ASCEND 웹 게임 및 관련 콘텐츠의 이용 조건과 절차를 정하는 것을 목적으로 합니다.</p><h3>제2조 서비스</h3><p>운영자는 브라우저 기반 암산 게임과 관련 안내 콘텐츠를 제공합니다. 서비스 내용은 운영상 필요에 따라 변경되거나 중단될 수 있으며, 중요한 변경은 사이트를 통해 안내합니다.</p><h3>제3조 이용자의 준수사항</h3><p>이용자는 서비스를 정상적인 방법으로 이용해야 하며, 서비스 운영을 방해하거나 시스템에 무단 접근하거나 타인의 권리를 침해해서는 안 됩니다.</p><h3>제4조 기록 및 서비스 한계</h3><p>현재 개인 기록은 이용자 기기의 브라우저에 저장되며, 브라우저 데이터 삭제·기기 변경 등에 따라 사라질 수 있습니다. 현재 랭킹은 실제 글로벌 순위를 보장하지 않습니다.</p><h3>제5조 지식재산권</h3><p>서비스의 자체 제작 콘텐츠에 관한 권리는 운영자 또는 해당 권리자에게 귀속됩니다. 이용자는 권리자의 허락 없이 콘텐츠를 복제·배포·상업적으로 이용할 수 없습니다.</p><h3>제6조 면책 및 문의</h3><p>운영자는 법령이 허용하는 범위에서 이용자의 기기·네트워크 환경 등 운영자가 통제할 수 없는 사유로 발생한 이용 장애에 대해 책임을 제한할 수 있습니다. 다만 관련 법령상 배제할 수 없는 책임은 제외합니다. 문의: ww1785@naver.com</p><button class="dialog-close" type="button">닫기</button></dialog>
-<dialog class="site-dialog" id="contact-dialog"><h2>문의하기</h2><p>서비스 오류, 개선 제안 및 개인정보 관련 문의를 아래 연락처로 보내 주세요.</p><p><b>이메일:</b> ww1785@naver.com</p><p><b>운영자:</b> ADMINEBAE</p><button class="dialog-close" type="button">닫기</button></dialog>
 <script>
 //GEN-START
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];

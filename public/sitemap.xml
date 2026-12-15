@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ascend-game.ww1785.workers.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/guide/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/addition/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/subtraction/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/multiplication/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/distribution/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/order-of-operations/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/fractions-decimals/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/powers-roots/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/learn/mixed-operations/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/training/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/articles/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/faq/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/about/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/privacy/</loc><lastmod>2026-12-15</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/terms/</loc><lastmod>2026-12-15</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ascend-game.ww1785.workers.dev/contact/</loc><lastmod>2026-12-15</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
 </urlset>

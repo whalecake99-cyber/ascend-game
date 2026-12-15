@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- SITE CONFIG: 추후 독립 도메인을 구매하면 아래 주소와 sitemap.xml, robots.txt의 도메인을 함께 교체하세요. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연산 순서와 괄호 — 암산 학습실 | ASCEND</title>
+<meta name="description" content="연산 순서와 괄호: 학습 목표, 핵심 원리, 단계별 풀이, 실제 계산 예제, 연습 문제와 해설.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e0b14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ASCEND">
+<meta property="og:title" content="연산 순서와 괄호 — 암산 학습실 | ASCEND">
+<meta property="og:description" content="연산 순서와 괄호: 학습 목표, 핵심 원리, 단계별 풀이, 실제 계산 예제, 연습 문제와 해설.">
+<meta property="og:url" content="https://ascend-game.ww1785.workers.dev/learn/order-of-operations/">
+<meta property="og:image" content="https://ascend-game.ww1785.workers.dev/og-image.png">
+<link rel="canonical" href="https://ascend-game.ww1785.workers.dev/learn/order-of-operations/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{--bg:#0e0b14;--st:#2a2433;--st2:#3a3246;--ln:#51466a;--gold:#f2c14e;--red:#c0392b;--fg:#ece6f5;--mut:#9a90ad;color-scheme:dark;
+--px:"Press Start 2P",ui-monospace,"Apple SD Gothic Neo","Noto Sans KR",monospace;--ko:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ko);line-height:1.7;-webkit-tap-highlight-color:transparent}
+a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#fff}
+.site-nav{background:#15111d;border-bottom:3px solid var(--ln);padding:10px 14px;position:sticky;top:0;z-index:20}
+.nav-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--px);font-size:14px;color:var(--gold);text-decoration:none;letter-spacing:1px}
+.nav-links{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px}
+.nav-links a{color:var(--fg);text-decoration:none;padding:4px 6px;border:2px solid transparent}
+.nav-links a:hover,.nav-links a[aria-current="page"]{border-color:var(--gold);color:var(--gold);background:#2d2512}
+.page-wrap{max-width:860px;margin:0 auto;padding:22px 14px 36px}
+.breadcrumb{font-size:12px;color:var(--mut);margin-bottom:14px}
+.breadcrumb a{color:var(--mut)}
+.hero-box{background:var(--st);border:4px solid var(--ln);box-shadow:0 0 0 4px #15111d,6px 6px 0 4px #000;padding:20px;margin-bottom:22px}
+.hero-box .eyebrow{font-family:var(--px);font-size:10px;color:var(--gold);margin:0 0 8px;display:block}
+.hero-box h1{font-size:23px;color:#fff;margin:0 0 10px;line-height:1.4}
+.hero-box p{margin:0;color:var(--fg);font-size:14px}
+.section-card{background:var(--st);border:2px solid var(--ln);padding:18px;margin-bottom:16px}
+.section-card h2{font-size:18px;color:var(--gold);margin:0 0 10px}
+.section-card h3{font-size:15px;color:var(--gold);margin:14px 0 6px}
+.section-card p,.section-card li{font-size:14px;color:var(--fg);line-height:1.8}
+.section-card ul,.section-card ol{padding-left:20px;margin:8px 0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card-link{display:block;background:var(--st);border:2px solid var(--ln);padding:15px;text-decoration:none;color:var(--fg)}
+.card-link:hover{border-color:var(--gold);background:#231d2c}
+.card-link h3{font-size:15px;color:var(--gold);margin:0 0 6px}
+.card-link p{font-size:13px;color:var(--mut);margin:0;line-height:1.65}
+.badge{display:inline-block;font-family:var(--px);font-size:9px;padding:4px 7px;background:#15111d;border:1px solid var(--gold);color:var(--gold);margin-bottom:8px}
+.example-box{background:#15111d;border-left:4px solid var(--gold);padding:12px 14px;margin:10px 0;font-size:14px}
+.mistake-box{background:#1d1216;border-left:4px solid #e05a47;padding:12px 14px;margin:10px 0;font-size:14px}
+details.answer-box{background:#15111d;border:2px solid var(--ln);padding:12px 14px;margin:10px 0}
+details.answer-box summary{cursor:pointer;font-weight:700;color:var(--gold);font-size:14px}
+details.answer-box p{margin:8px 0 0;font-size:14px}
+.mode-cta{background:#2d2512;border:3px solid var(--gold);padding:16px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mode-cta p{margin:0;font-size:14px;color:#fff}
+.cta-btn{display:inline-block;background:#7a5a10;border:3px solid var(--gold);color:#fff;font-family:var(--px);font-size:11px;padding:11px 14px;text-decoration:none}
+.cta-btn:hover{background:#946d14;color:#fff}
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.data-table th,.data-table td{border:1px solid var(--ln);padding:9px 10px;text-align:left;vertical-align:top}
+.data-table th{background:#15111d;color:var(--gold)}
+.ad-slot{max-width:728px;min-height:90px;margin:22px auto;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}
+.ad-slot[hidden]{display:none!important}
+.site-footer{max-width:860px;margin:30px auto 0;padding:20px 14px 32px;border-top:1px solid var(--ln);text-align:center;color:var(--mut);font-size:12px}
+.footer-links{display:flex;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}
+.footer-links a{color:var(--fg)}
+.meta-note{font-size:12px;color:var(--mut);border-left:3px solid var(--ln);padding:8px 12px;margin:12px 0}
+@media(max-width:640px){.grid-2{grid-template-columns:1fr}.hero-box h1{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="주요 메뉴">
+ <div class="nav-inner">
+  <a class="brand" href="/">ASCEND</a>
+  <div class="nav-links"><a href="/">게임 플레이</a><a href="/learn/" aria-current="page">암산 학습실</a><a href="/training/">단계별 훈련</a><a href="/articles/">암산 칼럼</a><a href="/guide/">게임 안내</a><a href="/faq/">FAQ</a></div>
+ </div>
+</nav>
+<main class="page-wrap">
+<nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a> &gt; <a href="/learn/">암산 학습실</a> &gt; <span>연산 순서와 괄호</span></nav>
+<section class="hero-box">
+ <span class="eyebrow">LESSON 05</span>
+ <h1>연산 순서와 괄호</h1>
+ <p>괄호 → 곱셈·나눗셈 → 덧셈·뺄셈 우선순위로 복합 식의 오류를 막습니다.</p>
+</section>
+<article class="section-card">
+ <h2>1. 학습 목표</h2>
+ <p>여러 연산 기호가 섞인 식에서 올바른 계산 순서를 지켜 정확한 결과를 구합니다.</p>
+ <h2>2. 핵심 원리</h2>
+ <p>사칙연산의 표준 우선순위는 (1) 괄호 안의 식, (2) 곱셈과 나눗셈, (3) 덧셈과 뺄셈입니다. 같은 우선순위의 연산은 왼쪽에서 오른쪽 순서로 계산합니다.</p>
+ <h2>3. 단계별 풀이</h2>
+ <ol><li>식 전체를 먼저 훑어보고 괄호가 있으면 괄호 안을 하나의 숫자로 바꿉니다.</li><li>곱셈(×)과 나눗셈(÷) 덩어리를 먼저 계산해 정리합니다.</li><li>남은 덧셈(+)과 뺄셈(−)을 왼쪽부터 차례대로 계산합니다.</li></ol>
+ <h2>4. 실제 계산 예제</h2>
+ <div class="example-box"><strong>예제:</strong> (12 + 8) × 3 − 14<br><strong>풀이:</strong> 괄호 안 12 + 8 = 20을 먼저 구한 뒤 20 × 3 = 60을 계산하고, 마지막에 14를 빼서 60 − 14 = 46을 얻습니다.</div>
+ <h2>5. 자주 하는 실수</h2>
+ <div class="mistake-box">45 − 6 × 5에서 왼쪽부터 45 − 6 = 39를 먼저 계산한 뒤 5를 곱해 195로 틀리는 경우가 많습니다.</div>
+ <h2>6. 실력 향상을 위한 연습 문제</h2>
+ <p><strong>문제:</strong> 45 − 6 × 5 + 9 = ?</p>
+ <details class="answer-box">
+  <summary>7. 정답과 해설 보기</summary>
+  <p><strong>정답: 24</strong></p>
+  <p>곱셈 6 × 5 = 30을 먼저 계산한 뒤 45 − 30 + 9 = 15 + 9 = 24입니다.</p>
+ </details>
+ <h2>8. 관련 ASCEND 게임 모드 안내</h2>
+ <p>ASCEND의 GENIUS 모드에서는 (a + b) × c, a + b × c, (a + b) × c − d 형태의 연산 순서 문제가 출제됩니다.</p>
+ <div class="mode-cta">
+  <p>지금 바로 ASCEND에서 배운 풀이법을 적용해 보세요.</p>
+  <a class="cta-btn" href="/">ASCEND 플레이</a>
+ </div>
+</article>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:12px">
+ <a href="/learn/distribution/">← 이전 강좌: 분배법칙을 이용한 암산</a>
+ <a href="/learn/fractions-decimals/">다음 강좌: 분수와 소수의 변환 →</a>
+</div>
+<!-- AD_SLOT: 애드센스 승인 후 hidden 속성을 제거하고 실제 광고 코드를 삽입하세요. 게임 조작 영역과 분리되어 있습니다. -->
+<div class="ad-slot" aria-label="광고 영역" hidden></div>
+</main>
+<footer class="site-footer">
+ <nav class="footer-links" aria-label="사이트 정보 및 정책">
+  <a href="/">메인 게임</a>
+  <a href="/guide/">게임 이용 방법</a>
+  <a href="/learn/">암산 학습실</a>
+  <a href="/training/">단계별 암산 훈련</a>
+  <a href="/articles/">암산 학습 칼럼</a>
+  <a href="/faq/">자주 묻는 질문</a>
+  <a href="/about/">서비스 소개</a>
+  <a href="/privacy/">개인정보처리방침</a>
+  <a href="/terms/">이용약관</a>
+  <a href="/contact/">문의하기</a>
+ </nav>
+ <div>© 2026 ASCEND · Operated by ADMINEBAE. All rights reserved.</div>
+</footer>
+</body>
+</html>
