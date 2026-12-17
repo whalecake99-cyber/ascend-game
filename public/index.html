@@ -1,24 +1,26 @@
 <!doctype html>
-<!-- SITE CONFIG: 추후 독립 도메인을 구매하면 아래 주소와 sitemap.xml, robots.txt의 도메인을 함께 교체하세요. -->
+<!-- SITE CONFIG: Primary domain set to https://oddascend-game.com/ (Operator: ADMINEBAE, Contact: ww1785@naver.com). Update sitemap.xml and robots.txt accordingly. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ODD ASCEND — 고양이 오드의 픽셀 암산 여행</title>
 <meta name="description" content="ODD ASCEND는 제한 시간 안에 암산 문제를 풀고 턱시도 픽셀 고양이 오드와 함께 머나먼 계단을 오르는 무료 브라우저 게임입니다. 덧셈부터 고급 수학까지 네 가지 모드에 도전해 보세요.">
+<meta name="author" content="ADMINEBAE">
+<meta name="contact" content="ww1785@naver.com">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0e0b14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ODD ASCEND">
 <meta property="og:title" content="ODD ASCEND — 고양이 오드의 픽셀 암산 여행">
 <meta property="og:description" content="암산으로 계단을 오르는 고양이 오드의 무료 픽셀 게임. 설치 없이 바로 플레이하세요.">
-<meta property="og:url" content="https://ascend-game.ww1785.workers.dev/">
-<meta property="og:image" content="https://ascend-game.ww1785.workers.dev/og-image.png">
+<meta property="og:url" content="https://oddascend-game.com/">
+<meta property="og:image" content="https://oddascend-game.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ODD ASCEND — 고양이 오드의 픽셀 암산 여행">
 <meta name="twitter:description" content="암산으로 계단을 오르는 고양이 오드의 무료 픽셀 게임. 설치 없이 바로 플레이하세요.">
-<meta name="twitter:image" content="https://ascend-game.ww1785.workers.dev/og-image.png">
-<link rel="canonical" href="https://ascend-game.ww1785.workers.dev/">
+<meta name="twitter:image" content="https://oddascend-game.com/og-image.png">
+<link rel="canonical" href="https://oddascend-game.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 
@@ -286,7 +288,7 @@ ol.rk li:nth-child(1) b::after{content:" 👑"}
   <a href="/terms/">이용약관</a>
   <a href="/contact/">문의하기</a>
  </nav>
- <div>© <span id="copyright-year">2026</span> ODD ASCEND · Operated by ADMINEBAE. All rights reserved.</div>
+ <div>© <span id="copyright-year">2026</span> ODD ASCEND · Operated by ADMINEBAE (<a href="mailto:ww1785@naver.com" style="color:var(--mut)">ww1785@naver.com</a>). All rights reserved.</div>
 </footer>
 <script>
 //GEN-START
@@ -822,9 +824,25 @@ function scene(g,now){
   const yEnd=y5<H?Math.max(y0,Math.round(y5)):H;
   if(yEnd>y0){
    const inDragonWall=cam>=27&&cam<=41;
-   R(sw,y0,W-sw,yEnd-y0,inDragonWall?'#3c364d':'#565a78');
+   const wallCol=inDragonWall?'#3c364d':'#565a78';
+   const mortCol=inDragonWall?'#292436':'#454860';
+   // 왼쪽 0~sw 구간은 하늘이 보이도록 비워두고, sw부터 화면 끝까지 성벽을 채우며 클리핑으로 삐져나옴 방지
+   g.save();
+   g.beginPath();
+   g.rect(sw,y0,W-sw,yEnd-y0);
+   g.clip();
+   R(sw,y0,W-sw,yEnd-y0,wallCol);
    const oy=((cam*SH)%12+12)%12,ox=((cam*SW)%16+16)%16;
-   for(let r=-1;r<18;r++){const yy=Math.round(r*12+oy);if(yy<y0||yy>=yEnd)continue;R(sw,yy,W-sw,1,inDragonWall?'#292436':'#454860');const off=(r+Math.floor(cam*SH/12))%2?8:0;for(let x=sw-16+((off-ox+32)%16);x<W;x+=16)R(x,yy,1,Math.min(12,yEnd-yy),inDragonWall?'#292436':'#454860')}
+   for(let r=-1;r<19;r++){
+    const yy=Math.round(r*12+oy);
+    if(yy<y0||yy>=yEnd)continue;
+    R(sw,yy,W-sw,1,mortCol);
+    const off=(r+Math.floor(cam*SH/12))%2?8:0;
+    for(let x=sw+((off-ox+32)%16);x<W;x+=16){
+     R(x,yy,1,Math.min(12,yEnd-yy),mortCol);
+    }
+   }
+   g.restore();
    R(sw,y0,3,yEnd-y0,'#3a3d58');R(sw+3,y0,1,yEnd-y0,'#7a7ea0');
   }
   for(let j=0;j<10;j++){const wj=8+j*5;if(wj>=59)break;const sx=Math.round(CX+(wj-cam)*SW)+6,sy=Math.round(FY-(wj-cam)*SH-52);if(sx<sw+10||sx>W+8||sy<-14||sy>H+14||sy-11<y0||sy+13>yEnd)continue;
@@ -838,10 +856,22 @@ function scene(g,now){
   g.restore();
  }
 
- const da=1-smooth((cam-4)/1.8);
- if(da>0){g.globalAlpha=da;R(0,0,W,H,'#0a0810');const oy=((cam*SH)%12+12)%12,ox=((cam*SW)%16+16)%16;
-  for(let r=-1;r<18;r++){const yy=Math.round(r*12+oy),off=(r+Math.floor(cam*SH/12))%2?8:0;R(0,yy,W,1,'#0e0a14');for(let x=-16+((off-ox+32)%16);x<W;x+=16){R(x,yy,1,12,'#0e0a14');if((r*7+(x>>4))%3===0)R(x+1,yy+1,15,11,'#140f1b')}}
-  g.globalAlpha=1}
+ const da=1-smooth((cam-5)/1.1);
+ if(da>0){
+  g.save();
+  g.globalAlpha=da;
+  R(0,0,W,H,'#0a0810');
+  const oy=((cam*SH)%12+12)%12,ox=((cam*SW)%16+16)%16;
+  for(let r=-1;r<19;r++){
+   const yy=Math.round(r*12+oy),off=(r+Math.floor(cam*SH/12))%2?8:0;
+   R(0,yy,W,1,'#0e0a14');
+   for(let x=-16+((off-ox+32)%16);x<W;x+=16){
+    R(x,yy,1,12,'#0e0a14');
+    if((r*7+(x>>4))%3===0)R(x+1,yy+1,15,11,'#140f1b');
+   }
+  }
+  g.restore();
+ }
 
  const c0=Math.floor(cam)-5;
  for(let i=c0;i<c0+16;i++){
