@@ -107,7 +107,10 @@ ol.rk li:nth-child(1) b::after{content:" 👑"}
 .site-footer{max-width:760px;margin:26px auto 0;padding:18px 14px 28px;border-top:1px solid var(--ln);text-align:center;color:var(--mut);font-size:12px}
 .footer-links{display:flex;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}
 .footer-links a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;padding:4px}
-.ad-slot{max-width:728px;min-height:90px;margin:18px auto;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}
+.ad-slot{max-width:728px;min-height:110px;margin:20px auto;padding:10px;background:#15111d;border:2px dashed var(--ln);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.ad-slot::before{content:"ADVERTISEMENT SPACE · ADSENSE";font-family:var(--px);font-size:8px;color:var(--mut);letter-spacing:1px;display:block}
+.ad-slot ins.adsbygoogle[data-ad-status="filled"]{background:transparent}
+@media(max-width:520px){.ad-slot{min-height:96px;margin:16px auto;padding:8px}}
 .ad-slot[hidden]{display:none!important}
 .bestline{font-size:11px;color:var(--mut);text-align:center;margin:8px 0}
 .share-btn{margin-top:10px}
@@ -261,6 +264,16 @@ ol.rk li:nth-child(1) b::after{content:" 👑"}
   </div>
  </section>
 
+ <div class="ad-slot" aria-label="중간 광고 영역">
+  <ins class="adsbygoogle"
+       style="display:block;width:100%;min-height:90px"
+       data-ad-client="ca-pub-6741400243569295"
+       data-ad-slot="auto"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+ </div>
+
  <section class="content-section" aria-labelledby="faq-quick-title">
   <h2 class="content-title" id="faq-quick-title">자주 묻는 질문 요약</h2>
   <div class="faq-item">
@@ -274,8 +287,16 @@ ol.rk li:nth-child(1) b::after{content:" 👑"}
  </section>
 </main>
 
-<!-- AD_SLOT: 애드센스 승인 후 hidden 속성을 제거하고 실제 광고 코드를 삽입하세요. 게임 조작부(keypad)와 충분히 분리된 위치입니다. -->
-<div class="ad-slot" aria-label="광고 영역" hidden></div>
+<!-- AD_SLOT: 애드센스 자동광고 및 반응형 광고 슬롯이 게임 화면과 분리된 하단/콘텐츠 영역에 배치되어 있습니다. -->
+<div class="ad-slot" aria-label="광고 영역">
+ <ins class="adsbygoogle"
+      style="display:block;width:100%;min-height:90px"
+      data-ad-client="ca-pub-6741400243569295"
+      data-ad-slot="auto"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+ <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+</div>
 
 <footer class="site-footer">
  <nav class="footer-links" aria-label="사이트 정보 및 정책">
